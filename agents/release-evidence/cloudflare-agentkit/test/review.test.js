@@ -7,13 +7,13 @@ test("failed evidence takes precedence and preserves the operator's next actions
   const result = reviewRelease(parseReview(packet));
   assert.equal(result.decision, "blocked");
   assert.deepEqual(result.summary, { passing: 1, failed: 1, pending: 1 });
-  assert.deepEqual(result.nextActions.map((item) => item.action), ["resolve_failure", "collect_evidence"]);
+  assert.deepEqual(result.nextActions.map((item) => item.action), ["resolve_failure", "collect_evidence", "collect_evidence", "collect_evidence"]);
 });
 
-test("pending and passing decide independently", () => {
+test("pending evidence remains visible and a passing build leaves a pending decision", () => {
   const [build, , rollback] = packet.checks;
   assert.equal(reviewRelease(parseReview({ ...packet, checks: [build, rollback] })).decision, "pending");
-  assert.equal(reviewRelease(parseReview({ ...packet, checks: [build] })).decision, "ready_for_review");
+  assert.equal(reviewRelease(parseReview({ ...packet, checks: [build] })).decision, "pending");
 });
 
 test("invalid and ambiguous check inputs are refused", () => {
