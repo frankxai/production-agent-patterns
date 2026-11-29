@@ -1,6 +1,6 @@
 # Starlight AgentKit Starter
 
-A Cloudflare Agents SDK reference you can run without an inference account. The release evidence agent turns test and approval evidence into a persisted decision, an evidence summary, and ordered next actions. A decision of `ready_for_review` means every submitted check passed and a human can review the packet.
+A Cloudflare Agents SDK reference you can run without an inference account. The release evidence agent turns test and approval evidence into a persisted decision, an evidence summary, and ordered next actions. A `ready_for_review` decision means every release-policy check is present and all submitted checks pass. A human still authorizes the release.
 
 ## Install and run locally
 
@@ -11,6 +11,7 @@ git clone https://github.com/frankxai/production-agent-patterns.git
 cd production-agent-patterns/agents/release-evidence/cloudflare-agentkit
 npm ci
 npm test
+npm run test:runtime
 npm run check:deploy
 export STARTER_TOKEN="$(openssl rand -hex 24)"
 printf 'STARTER_TOKEN=%s\n' "$STARTER_TOKEN" > .dev.vars
@@ -30,7 +31,27 @@ curl -fsS http://127.0.0.1:8787/api/reviews/checkout-check-01 \
   -H "Authorization: Bearer $STARTER_TOKEN"
 ```
 
-The sample returns decision `blocked`, one failed check, and one pending check. Replaying an identical packet returns the existing report with `replayed: true`. Reusing its key for changed evidence returns HTTP 409. Revalidate updated evidence with a new key.
+The sample returns `blocked` with one failed and one pending submitted check. It also lists missing required checks in `policy.missingChecks` and attaches official Cloudflare guidance to relevant next actions. The summary counts submitted checks. Replaying an identical packet returns the existing report with `replayed: true`. Reusing its key for changed evidence returns HTTP 409. Revalidate updated evidence with a new key.
+
+## Release evidence policy
+
+The versioned [policy](src/release-policy.json) requires the exact, lowercase
+check IDs `build`, `tests`, `authorization` and `rollback`. A missing
+required check is pending. Any failure blocks the decision. The Worker
+evaluates and persists the report in one transaction. Submitted evidence
+stays separate from bundled guidance and may need human corroboration.
+
+Reports are immutable. Legacy records retain their original shape on GET
+and on idempotent replay. Consumers applying the current gate must require
+`report.policy.id === "cloudflare-release-v1"`. Submit updated evidence under
+a fresh key to evaluate it against the current policy. The starter uses an
+operator-maintained bundle with no external search API dependency.
+
+Install or reuse the [release evidence skill](skills/review-release-evidence/SKILL.md)
+in an agent harness that supports the Agent Skills format. The
+[factory architecture guide](../../../docs/factory-on-cloudflare.md) maps this
+local reference to isolated hosted environments and describes the evidence
+needed before adding managed retrieval or metered models.
 
 ## Runtime and scope
 
