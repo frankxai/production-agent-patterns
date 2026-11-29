@@ -1,0 +1,9 @@
+{
+  "release": "checkout-2026-11-29",
+  "key": "checkout-check-01",
+  "checks": [
+    { "id": "build", "state": "pass", "detail": "Pinned install and deployment dry run passed." },
+    { "id": "duplicate-payment-event", "state": "fail", "detail": "Replaying the fixture produced two delivery receipts." },
+    { "id": "rollback", "state": "pending", "detail": "Awaiting isolated rollback drill." }
+  ]
+}
