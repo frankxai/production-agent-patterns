@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "starlight-agentkit-starter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{ "name": "RELEASE_EVIDENCE", "class_name": "ReleaseEvidenceAgent" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ReleaseEvidenceAgent"] }]
+}
