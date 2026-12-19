@@ -65,6 +65,14 @@ production-agent-patterns/
     └── benchmarks/                # Performance baselines
 ```
 
+## Cloudflare release evidence starter
+
+Run a deterministic release-policy agent on the Cloudflare Agents SDK and
+SQLite Durable Objects. The starter includes a local runtime replay, a
+release evidence skill, and official Cloudflare sources for each required
+gate. [Open the starter](agents/release-evidence/cloudflare-agentkit/) ·
+[Read the factory architecture](docs/factory-on-cloudflare.md)
+
 ## 🚀 Quick Start
 
 ### 1. Clone and Setup

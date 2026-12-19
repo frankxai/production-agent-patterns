@@ -1,0 +1,25 @@
+{
+  "id": "cloudflare-release-v1",
+  "requiredChecks": [
+    {
+      "id": "build",
+      "instruction": "Record the exact source revision, lockfile install and Wrangler deployment dry-run output.",
+      "source": "https://developers.cloudflare.com/workers/wrangler/commands/#deploy"
+    },
+    {
+      "id": "tests",
+      "instruction": "Attach test output from the same revision. Include a failing control and one runtime replay.",
+      "source": "https://developers.cloudflare.com/workers/testing/"
+    },
+    {
+      "id": "authorization",
+      "instruction": "Show how the caller is authenticated and scoped. Exercise an anonymous or out-of-scope denial.",
+      "source": "https://developers.cloudflare.com/workers/authorization/"
+    },
+    {
+      "id": "rollback",
+      "instruction": "Identify the previous Worker version, rehearse recovery and record any binding or data constraints.",
+      "source": "https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/"
+    }
+  ]
+}
